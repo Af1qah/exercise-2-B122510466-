@@ -1,0 +1,96 @@
+[
+    {
+        "id": "55f680a367603d32",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d216f886e996ffd0",
+        "type": "http in",
+        "z": "55f680a367603d32",
+        "name": "Receive Telemetry 1",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 340,
+        "wires": [
+            [
+                "b01bf37b5cd25c53",
+                "3f10d60ddf4e807f"
+            ]
+        ]
+    },
+    {
+        "id": "b01bf37b5cd25c53",
+        "type": "function",
+        "z": "55f680a367603d32",
+        "name": "function 1",
+        "func": "msg.payload = \n{\n    \"sensor_id\":\"ESP32_01\",\n    \"temperature\":24.5,\n    \"humidity\":60\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 340,
+        "wires": [
+            [
+                "2541d7716c7c1f40"
+            ]
+        ]
+    },
+    {
+        "id": "eb87e67c5aa6cbb4",
+        "type": "http in",
+        "z": "55f680a367603d32",
+        "name": "Receive Telemetry",
+        "url": "/api/sensor",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 230,
+        "y": 80,
+        "wires": [
+            [
+                "2541d7716c7c1f40",
+                "3f10d60ddf4e807f"
+            ]
+        ]
+    },
+    {
+        "id": "2541d7716c7c1f40",
+        "type": "http response",
+        "z": "55f680a367603d32",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 720,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "3f10d60ddf4e807f",
+        "type": "debug",
+        "z": "55f680a367603d32",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 180,
+        "wires": []
+    }
+]

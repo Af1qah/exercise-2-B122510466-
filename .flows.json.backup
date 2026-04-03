@@ -1,0 +1,77 @@
+[
+    {
+        "id": "55f680a367603d32",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d216f886e996ffd0",
+        "type": "http in",
+        "z": "55f680a367603d32",
+        "name": "Receive Telemetry 1",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 340,
+        "wires": [
+            [
+                "b01bf37b5cd25c53",
+                "77c32d5e110f5e81"
+            ]
+        ]
+    },
+    {
+        "id": "19f951440a5aff01",
+        "type": "http response",
+        "z": "55f680a367603d32",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 780,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "77c32d5e110f5e81",
+        "type": "debug",
+        "z": "55f680a367603d32",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "b01bf37b5cd25c53",
+        "type": "function",
+        "z": "55f680a367603d32",
+        "name": "function 1",
+        "func": "msg.payload = \n{\n    \"sensor_id\":\"ESP32_01\",\n    \"temperature\":24.5,\n    \"humidity\":60\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 340,
+        "wires": [
+            [
+                "19f951440a5aff01"
+            ]
+        ]
+    }
+]
